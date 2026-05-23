@@ -1,0 +1,58 @@
+### Test Gempa API
+
+### Variables
+@host = http://localhost:5173
+@timestamp = 2026-05-23 20:15:30
+
+### GET - Test endpoint aktif
+GET {{host}}/api/gempa HTTP/1.1
+Content-Type: application/json
+
+### POST - Kirim Gempa Alert (VALID)
+POST {{host}}/api/gempa HTTP/1.1
+Content-Type: application/json
+Content-Length: 45
+
+{
+  "status": "GEMPA",
+  "waktu": "2026-05-23 20:15:30"
+}
+
+### POST - Dengan timestamp dinamis
+POST {{host}}/api/gempa HTTP/1.1
+Content-Type: application/json
+
+{
+  "status": "GEMPA",
+  "waktu": "{{timestamp}}"
+}
+
+### POST - Test dengan IP lokal
+POST http://192.168.124.252:5173/api/gempa HTTP/1.1
+Content-Type: application/json
+
+{
+  "status": "GEMPA",
+  "waktu": "2026-05-23 20:15:30"
+}
+
+### POST - Test INVALID (body kosong)
+POST {{host}}/api/gempa HTTP/1.1
+Content-Type: application/json
+
+### POST - Test INVALID (status lowercase)
+POST {{host}}/api/gempa HTTP/1.1
+Content-Type: application/json
+
+{
+  "status": "gempa",
+  "waktu": "2026-05-23 20:15:30"
+}
+
+### POST - Test INVALID (field kurang)
+POST {{host}}/api/gempa HTTP/1.1
+Content-Type: application/json
+
+{
+  "status": "GEMPA"
+}
